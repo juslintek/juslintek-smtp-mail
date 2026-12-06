@@ -1,14 +1,14 @@
 <?php declare(strict_types=1);
 
-namespace Gratis\Mail\CLI;
+namespace Juslintek\SMTPMail\CLI;
 
 defined('ABSPATH') || exit;
 
-use Gratis\Mail\Crypto;
-use Gratis\Mail\Logger;
+use Juslintek\SMTPMail\Crypto;
+use Juslintek\SMTPMail\Logger;
 
 /**
- * WP-CLI commands for Gratis Mail (`wp gratis-mail ...`).
+ * WP-CLI commands for Juslintek SMTP Mail (`wp juslintek-mail ...`).
  */
 final class MailCommand {
 
@@ -57,11 +57,11 @@ final class MailCommand {
             \WP_CLI::error('A valid recipient email address is required.');
             return;
         }
-        $sent = wp_mail($to, 'Gratis Mail Test', 'This is a test email from Gratis Mail. If you received this, SMTP is working correctly.');
+        $sent = wp_mail($to, 'Juslintek SMTP Mail Test', 'This is a test email from Juslintek SMTP Mail. If you received this, SMTP is working correctly.');
         if ($sent) {
             \WP_CLI::success("Test email sent to {$to}");
         } else {
-            \WP_CLI::error('Failed to send. Check the SMTP settings and `wp gratis-mail log`.');
+            \WP_CLI::error('Failed to send. Check the SMTP settings and `wp juslintek-mail log`.');
         }
     }
 
@@ -98,30 +98,30 @@ final class MailCommand {
         unset($args);
 
         if (isset($assoc_args['host'])) {
-            update_option('gratis_mail_host', sanitize_text_field((string) $assoc_args['host']));
+            update_option('juslintek_mail_host', sanitize_text_field((string) $assoc_args['host']));
         }
         if (isset($assoc_args['port'])) {
             $port = absint($assoc_args['port']);
-            update_option('gratis_mail_port', ($port >= 1 && $port <= 65535) ? $port : 587);
+            update_option('juslintek_mail_port', ($port >= 1 && $port <= 65535) ? $port : 587);
         }
         if (isset($assoc_args['encryption'])) {
             $mode = sanitize_text_field((string) $assoc_args['encryption']);
-            update_option('gratis_mail_encryption', in_array($mode, ['none', 'tls', 'ssl'], true) ? $mode : 'tls');
+            update_option('juslintek_mail_encryption', in_array($mode, ['none', 'tls', 'ssl'], true) ? $mode : 'tls');
         }
         if (isset($assoc_args['user'])) {
-            update_option('gratis_mail_username', sanitize_text_field((string) $assoc_args['user']));
+            update_option('juslintek_mail_username', sanitize_text_field((string) $assoc_args['user']));
         }
         if (isset($assoc_args['pass'])) {
-            update_option('gratis_mail_password', Crypto::encrypt((string) $assoc_args['pass']));
+            update_option('juslintek_mail_password', Crypto::encrypt((string) $assoc_args['pass']));
         }
         if (isset($assoc_args['from'])) {
-            update_option('gratis_mail_from_email', sanitize_email((string) $assoc_args['from']));
+            update_option('juslintek_mail_from_email', sanitize_email((string) $assoc_args['from']));
         }
         if (isset($assoc_args['from-name'])) {
-            update_option('gratis_mail_from_name', sanitize_text_field((string) $assoc_args['from-name']));
+            update_option('juslintek_mail_from_name', sanitize_text_field((string) $assoc_args['from-name']));
         }
 
-        \WP_CLI::success('SMTP configured: ' . (string) get_option('gratis_mail_host'));
+        \WP_CLI::success('SMTP configured: ' . (string) get_option('juslintek_mail_host'));
     }
 
     /**

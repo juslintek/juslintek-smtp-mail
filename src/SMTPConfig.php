@@ -1,6 +1,6 @@
 <?php declare(strict_types=1);
 
-namespace Gratis\Mail;
+namespace Juslintek\SMTPMail;
 
 defined('ABSPATH') || exit;
 
@@ -17,20 +17,20 @@ final class SMTPConfig {
      * @param \PHPMailer\PHPMailer\PHPMailer $phpmailer Active mailer instance.
      */
     public static function configure($phpmailer): void {
-        $host = (string) get_option('gratis_mail_host', '');
+        $host = (string) get_option('juslintek_mail_host', '');
         if ('' === $host) {
             return;
         }
 
         $phpmailer->isSMTP();
         $phpmailer->Host       = $host;
-        $phpmailer->Port       = (int) get_option('gratis_mail_port', 587);
-        $encryption            = (string) get_option('gratis_mail_encryption', 'tls');
+        $phpmailer->Port       = (int) get_option('juslintek_mail_port', 587);
+        $encryption            = (string) get_option('juslintek_mail_encryption', 'tls');
         $phpmailer->SMTPSecure = in_array($encryption, ['tls', 'ssl'], true) ? $encryption : '';
         $phpmailer->SMTPAutoTLS = ('' !== $phpmailer->SMTPSecure);
 
-        $username = (string) get_option('gratis_mail_username', '');
-        $password = Crypto::decrypt((string) get_option('gratis_mail_password', ''));
+        $username = (string) get_option('juslintek_mail_username', '');
+        $password = Crypto::decrypt((string) get_option('juslintek_mail_password', ''));
 
         if ('' !== $username || '' !== $password) {
             $phpmailer->SMTPAuth = true;
@@ -40,18 +40,18 @@ final class SMTPConfig {
             $phpmailer->SMTPAuth = false;
         }
 
-        $from_email = (string) get_option('gratis_mail_from_email', '');
+        $from_email = (string) get_option('juslintek_mail_from_email', '');
         if ('' !== $from_email && is_email($from_email)) {
-            $from_name = (string) get_option('gratis_mail_from_name', get_bloginfo('name'));
+            $from_name = (string) get_option('juslintek_mail_from_name', get_bloginfo('name'));
             $phpmailer->setFrom($from_email, $from_name, false);
         }
 
         /**
-         * Fires after Gratis Mail has configured the PHPMailer instance, allowing
+         * Fires after Juslintek SMTP Mail has configured the PHPMailer instance, allowing
          * advanced overrides (custom timeouts, debug level, OAuth, etc.).
          *
          * @param \PHPMailer\PHPMailer\PHPMailer $phpmailer The configured mailer.
          */
-        do_action('gratis_mail_configured', $phpmailer);
+        do_action('juslintek_mail_configured', $phpmailer);
     }
 }

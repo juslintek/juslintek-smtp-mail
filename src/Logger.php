@@ -1,6 +1,6 @@
 <?php declare(strict_types=1);
 
-namespace Gratis\Mail;
+namespace Juslintek\SMTPMail;
 
 defined('ABSPATH') || exit;
 
@@ -11,7 +11,7 @@ defined('ABSPATH') || exit;
 final class Logger {
 
     /** Option holding the log entries. */
-    private const OPTION = 'gratis_mail_log';
+    private const OPTION = 'juslintek_mail_log';
 
     /** Maximum number of entries retained. */
     private const MAX_ENTRIES = 200;

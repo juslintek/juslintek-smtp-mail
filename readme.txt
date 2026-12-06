@@ -1,4 +1,4 @@
-=== Gratis Mail ===
+=== Juslintek SMTP Mail ===
 Contributors: juslintek
 Tags: smtp, email, mailer, wp mail, transactional email
 Requires at least: 6.4
@@ -14,18 +14,12 @@ SMTP mailer with encrypted credential storage, a test-email tool, and email logg
 
 SMTP mailer with encrypted credential storage, a test-email tool, and email logging.
 
-Part of the Gratis suite — a collection of free, no-upsell WordPress plugins.
-
 **Features:**
 
 * SMTP delivery with TLS/SSL support
 * Credentials encrypted at rest using site salts
 * Send a test email from the admin
 * Transactional email delivery log
-
-**Philosophy:**
-
-Everything is free. No "Pro" version, no locked features, no nag screens. Optional managed cloud services may be offered separately to cover infrastructure costs.
 
 == Installation ==
 
@@ -34,10 +28,6 @@ Everything is free. No "Pro" version, no locked features, no nag screens. Option
 3. Configure it from its settings screen in the WordPress admin.
 
 == Frequently Asked Questions ==
-
-= Is this plugin really free? =
-
-Yes. Everything is free — no "Pro" version, no locked features, and no nag screens. Optional managed cloud services may be offered separately to cover infrastructure costs.
 
 = Does this plugin make external HTTP requests? =
 

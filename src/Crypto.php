@@ -1,6 +1,6 @@
 <?php declare(strict_types=1);
 
-namespace Gratis\Mail;
+namespace Juslintek\SMTPMail;
 
 defined('ABSPATH') || exit;
 
@@ -18,10 +18,13 @@ final class Crypto {
     private const CIPHER = 'aes-256-cbc';
 
     /** Option holding the fallback key when site salts are unavailable. */
-    private const FALLBACK_OPTION = 'gratis_mail_crypto_key';
+    private const FALLBACK_OPTION = 'juslintek_mail_crypto_key';
 
     /** Marker prefix identifying values encrypted by this helper. */
-    private const PREFIX = 'gmenc:';
+    private const PREFIX = 'jmailenc:';
+
+    /** Prefix written by earlier releases; still accepted on read. */
+    private const LEGACY_PREFIX = 'gmenc:';
 
     /**
      * Encrypt a plaintext string for storage.
@@ -56,7 +59,8 @@ final class Crypto {
      * @return string Decrypted plaintext (empty string on failure).
      */
     public static function decrypt(string $value): string {
-        if ('' === $value || !self::is_encrypted($value)) {
+        $prefix = self::prefix_of($value);
+        if ('' === $value || null === $prefix) {
             return $value;
         }
         if (!function_exists('openssl_decrypt')) {
@@ -64,7 +68,7 @@ final class Crypto {
         }
 
         // phpcs:ignore WordPress.PHP.DiscouragedPHPFunctions.obfuscation_base64_decode -- reversing encrypt(), not obfuscation.
-        $raw = base64_decode(substr($value, strlen(self::PREFIX)), true);
+        $raw = base64_decode(substr($value, strlen($prefix)), true);
         if (false === $raw) {
             return '';
         }
@@ -85,7 +89,20 @@ final class Crypto {
      * Whether a stored value is already encrypted by this helper.
      */
     public static function is_encrypted(string $value): bool {
-        return strncmp($value, self::PREFIX, strlen(self::PREFIX)) === 0;
+        return null !== self::prefix_of($value);
+    }
+
+    /**
+     * Return the encryption prefix a value starts with, or null if none.
+     */
+    private static function prefix_of(string $value): ?string {
+        foreach ([self::PREFIX, self::LEGACY_PREFIX] as $prefix) {
+            if (str_starts_with($value, $prefix)) {
+                return $prefix;
+            }
+        }
+
+        return null;
     }
 
     /**

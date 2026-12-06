@@ -1,14 +1,14 @@
 <?php
 /**
- * Uninstall gratis-mail.
+ * Uninstall Juslintek SMTP Mail.
  *
- * Removes all plugin data: options, custom tables, and scheduled events.
+ * Removes all plugin options, including those from earlier releases.
  */
 
 defined('WP_UNINSTALL_PLUGIN') || exit;
+defined('ABSPATH') || exit;
 
 global $wpdb;
 
-// Remove plugin options.
 // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
-$wpdb->query($wpdb->prepare("DELETE FROM {$wpdb->options} WHERE option_name LIKE %s", 'gratis_mail_%'));
+$wpdb->query($wpdb->prepare("DELETE FROM {$wpdb->options} WHERE option_name LIKE %s ESCAPE '!' OR option_name LIKE %s ESCAPE '!'", 'juslintek!_mail!_%', 'gratis!_mail!_%'));
